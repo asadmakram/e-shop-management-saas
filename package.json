@@ -1,0 +1,21 @@
+{
+  "name": "eshop-management-saas",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "server",
+    "web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:server": "npm --workspace @eshop/server run dev",
+    "dev:web": "npm --workspace @eshop/web run dev",
+    "build": "npm --workspace @eshop/shared run build && npm --workspace @eshop/server run build && npm --workspace @eshop/web run build",
+    "test:e2e": "npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "concurrently": "^8.2.0",
+    "wait-on": "^7.0.1"
+  }
+}
